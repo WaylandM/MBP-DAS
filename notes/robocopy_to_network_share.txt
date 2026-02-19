@@ -1,0 +1,6 @@
+# use these commands to copy to a network share without mounting network share as a network drive
+
+net use \\blue.cam.ac.uk\rfs\rfs-MBP-pilot-JZJMM0uysD4\users\mw283 /user:blue\mw283
+robocopy C:\tmp\archive \\blue.cam.ac.uk\rfs\rfs-MBP-pilot-JZJMM0uysD4\users\mw283 /E /Z /R:3 /W:5 /LOG:C:\tmp\logs\robocopy.log
+net use \\blue.cam.ac.uk\rfs\rfs-MBP-pilot-JZJMM0uysD4\users\mw283 /delete
+
