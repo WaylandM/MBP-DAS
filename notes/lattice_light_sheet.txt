@@ -1,0 +1,14 @@
+Lattice Light Sheet
+
+Room 23
+
+S/N: SPUAG45340106
+
+Hostname: LatticeLightSheet
+
+Seq read: 202-219 MB/S
+Seq write: 98-100 MB/S
+
+Ran read: 2 (1.8) MB/S
+Ran write: 12-13 MB/S
+

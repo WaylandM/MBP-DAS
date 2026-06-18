@@ -1,0 +1,14 @@
+Elyra
+
+Room 18
+
+Hostname: LZL9307H39 or CZC9307H39
+
+S/N: SPUAG45340119
+
+Seq read: 185-253 MB/S
+Seq write: 93-98 MB/S
+
+Ran read: 1.83-1.88 MB/S
+Ran write: 13-15 MB/S
+
