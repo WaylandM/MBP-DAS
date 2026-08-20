@@ -123,8 +123,16 @@ Describe 'Quarantine mechanics' {
     AfterAll { Remove-Item -LiteralPath $script:fx.Base -Recurse -Force -ErrorAction SilentlyContinue }
 
     It 'reproduces the original directory hierarchy under the quarantine root' {
+        # Get-RelativePaths returns a case-insensitive sort, in which lowercase
+        # 'root_level.czi' precedes 'UserA...'. Compare against a like-sorted
+        # expectation so the test asserts membership, not creation order.
+        $expected = @(
+            'UserA\2026-01-05\stack_001.tif'
+            'UserB\Project X\deep\nested\img.ome.tiff'
+            'root_level.czi'
+        ) | Sort-Object
         Get-RelativePaths -Root $fx.Quarantine | Where-Object { $_ -notlike '_*' } |
-            Should -Be @('UserA\2026-01-05\stack_001.tif', 'UserB\Project X\deep\nested\img.ome.tiff', 'root_level.czi')
+            Should -Be $expected
     }
 
     It 'handles a file sitting directly in the scan root' {
@@ -410,21 +418,33 @@ Describe 'Restore round-trip' {
     }
 
     It 'refuses to overwrite a file that reappeared at the original path' {
-        New-AgedFile -Path (Join-Path $fx.Source 'clash.tif') -AgeDays 60 -Content 'v1' | Out-Null
-        Invoke-Sweep @{
-            Path = $fx.Source; QuarantineRoot = $fx.Quarantine; Mode = 'Quarantine'
-            RunId = 'TESTRUN02'; Force = $true
-        } | Out-Null
-        New-AgedFile -Path (Join-Path $fx.Source 'clash.tif') -AgeDays 1 -Content 'v2' | Out-Null
+        # Self-contained fixture. The Describe-level BeforeAll leaves restored,
+        # still-aged files in $fx.Source; sweeping that shared tree here would
+        # (correctly) re-quarantine them, so this test needs its own clean tree
+        # to isolate the single clash case it means to assert.
+        $fx2 = New-Fixture
+        try {
+            New-AgedFile -Path (Join-Path $fx2.Source 'clash.tif') -AgeDays 60 -Content 'v1' | Out-Null
+            Invoke-Sweep @{
+                Path = $fx2.Source; QuarantineRoot = $fx2.Quarantine; Mode = 'Quarantine'
+                RunId = 'CLASHRUN'; Force = $true
+            } | Out-Null
 
-        $r = Invoke-Sweep @{
-            Path = $fx.Source; QuarantineRoot = $fx.Quarantine; Mode = 'Restore'
-            RunId = 'TESTRUN02'; WarningAction = 'SilentlyContinue'
+            # The original path is now free (v1 is in quarantine); drop a newer
+            # file there so restore has something to collide with.
+            New-AgedFile -Path (Join-Path $fx2.Source 'clash.tif') -AgeDays 1 -Content 'v2' | Out-Null
+
+            $r = Invoke-Sweep @{
+                Path = $fx2.Source; QuarantineRoot = $fx2.Quarantine; Mode = 'Restore'
+                RunId = 'CLASHRUN'; WarningAction = 'SilentlyContinue'
+            }
+            $r.Actioned | Should -Be 0
+            $r.Skipped  | Should -Be 1
+            [System.IO.File]::ReadAllText((Join-Path $fx2.Source 'clash.tif')) | Should -Be 'v2'
+            Join-Path $fx2.Quarantine 'clash.tif' | Should -Exist
+        } finally {
+            Remove-Item -LiteralPath $fx2.Base -Recurse -Force -ErrorAction SilentlyContinue
         }
-        $r.Actioned | Should -Be 0
-        $r.Skipped  | Should -Be 1
-        [System.IO.File]::ReadAllText((Join-Path $fx.Source 'clash.tif')) | Should -Be 'v2'
-        Join-Path $fx.Quarantine 'clash.tif' | Should -Exist
     }
 }
 
