@@ -22,4 +22,4 @@ Use **Disk Management** to change the letter of a local or USB drive.
   letter (installed apps, shortcuts, scripts, saved file paths) will need updating.
 - **Mapped network drives don't appear in Disk Management.** To change the letter
   of a network drive, disconnect it and map it again with the new letter. See
-  [Map the RFS share as a Windows network drive](map-rfs-network-drive.md).
+  [Map the RFS share as a Windows network drive](../rfs/map-rfs-network-drive.md).

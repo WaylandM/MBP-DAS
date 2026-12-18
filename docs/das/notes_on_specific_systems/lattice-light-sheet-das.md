@@ -13,7 +13,7 @@ Notes on the DAS attached to the Lattice Light Sheet system.
 
 ## Disk performance
 
-Measured with WinSAT. See [Test disk speed on Windows with WinSAT](disk-speed-test.md).
+Measured with WinSAT. See [Test disk speed on Windows with WinSAT](../disk-speed-test.md).
 
 | Test | Read | Write |
 | --- | --- | --- |

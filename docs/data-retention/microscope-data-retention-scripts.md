@@ -39,9 +39,9 @@ configurable safety margin, and every move can be undone.
 
 | File | Role |
 |------|------|
-| `Invoke-RetentionSweep.ps1` | The engine. Reports, quarantines, restores, and purges. This is the only script you deploy to the instruments. |
-| `New-RetentionTestTree.ps1` | A test-fixture generator. Builds a synthetic tree of files with known ages and an `expected.csv` oracle, so you can validate the engine against real disk on a scratch drive. |
-| `Invoke-RetentionSweep.Tests.ps1` | An automated Pester test suite for the engine. Run it whenever you change the script. |
+| [`Invoke-RetentionSweep.ps1`](../../powershell-scripts/Invoke-RetentionSweep.ps1) | The engine. Reports, quarantines, restores, and purges. This is the only script you deploy to the instruments. |
+| [`New-RetentionTestTree.ps1`](../../powershell-scripts/New-RetentionTestTree.ps1) | A test-fixture generator. Builds a synthetic tree of files with known ages and an `expected.csv` oracle, so you can validate the engine against real disk on a scratch drive. |
+| [`Invoke-RetentionSweep.Tests.ps1`](../../powershell-scripts/Invoke-RetentionSweep.Tests.ps1) | An automated Pester test suite for the engine. Run it whenever you change the script. |
 
 ---
 
