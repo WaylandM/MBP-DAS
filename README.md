@@ -29,12 +29,8 @@ How to set up the DAS on Windows, and test it.
 
 ## Research File Share (RFS)
 
-Moving data from a DAS to the MBP pilot share on the University's Research File Share.
-
-| Guide | What it covers |
-| --- | --- |
-| [Map the RFS share as a Windows network drive](docs/rfs/map-rfs-network-drive.md) | Adding the share to File Explorer as a drive letter |
-| [Copy to a network share without mapping it](docs/rfs/copy-to-network-share.md) | Copying files to the share from the command line with `net use` and `robocopy` |
+Tools and guides for copying data from a DAS to the University's Research File Share
+are in the [MBP-CIFS](https://github.com/WaylandM/MBP-CIFS) repository.
 
 ## Data retention
 
@@ -63,11 +59,8 @@ deleted after a second grace period. Every move can be undone.
 │   │   └── notes_on_specific_systems/
 │   │       ├── elyra-das.md
 │   │       └── lattice-light-sheet-das.md
-│   ├── data-retention/
-│   │   └── microscope-data-retention-scripts.md
-│   └── rfs/
-│       ├── copy-to-network-share.md
-│       └── map-rfs-network-drive.md
+│   └── data-retention/
+│       └── microscope-data-retention-scripts.md
 └── powershell-scripts/
     ├── Invoke-RetentionSweep.ps1
     ├── Invoke-RetentionSweep.Tests.ps1
